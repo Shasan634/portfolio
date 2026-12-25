@@ -1,605 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shakib Hasan</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Reset and Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background-color: #000;
-            color: #fff;
-            overflow-x: hidden;
-            height: 100vh;
-            perspective: 1000px;
-        }
-
-        /* Cover Page */
-        .cover-container {
-            position: fixed; /* Changed to fixed for smooth transition */
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 2rem;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
-            overflow: hidden;
-            z-index: 10; /* Lower than transition elements */
-            transition: opacity 0.5s ease;
-        }
-
-        /* Background Animation */
-        .background-animation {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: url('/api/placeholder/400/320') center/cover no-repeat;
-            background-color: #020c1b; /* Darker blue background */
-            opacity: 1;
-            overflow: hidden;
-        }
-        
-        /* Tech Background Elements */
-        .tech-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background-image: 
-                linear-gradient(rgba(13, 39, 80, 0.2) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(13, 39, 80, 0.2) 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.5;
-        }
-        
-        /* Enhanced Circuit Lines Animation */
-        .circuit-lines {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            z-index: -1;
-        }
-        
-        .circuit-line {
-            position: absolute;
-            background: linear-gradient(90deg, transparent, rgba(0, 120, 200, 0.4), transparent); /* Darker blue gradient */
-            height: 2px;
-            width: 100%;
-            animation: circuitMove 8s infinite linear;
-            opacity: 0;
-            box-shadow: 0 0 8px rgba(0, 100, 170, 0.6); /* Darker glow */
-        }
-        
-        .circuit-line:nth-child(1) {
-            top: 15%;
-            animation-duration: 7s;
-            animation-delay: 0s;
-        }
-        
-        .circuit-line:nth-child(2) {
-            top: 25%;
-            animation-duration: 10s;
-            animation-delay: 1s;
-        }
-        
-        .circuit-line:nth-child(3) {
-            top: 35%;
-            animation-duration: 12s;
-            animation-delay: 2s;
-        }
-        
-        .circuit-line:nth-child(4) {
-            top: 45%;
-            animation-duration: 9s;
-            animation-delay: 3s;
-        }
-        
-        .circuit-line:nth-child(5) {
-            top: 55%;
-            animation-duration: 11s;
-            animation-delay: 4s;
-        }
-        
-        .circuit-line:nth-child(6) {
-            top: 65%;
-            animation-duration: 8s;
-            animation-delay: 5s;
-        }
-        
-        .circuit-line:nth-child(7) {
-            top: 75%;
-            animation-duration: 13s;
-            animation-delay: 6s;
-        }
-        
-        .circuit-line:nth-child(8) {
-            top: 85%;
-            animation-duration: 7s;
-            animation-delay: 7s;
-        }
-        
-        .circuit-dot {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            background-color: rgba(0, 120, 200, 0.6); /* Darker blue dot */
-            box-shadow: 0 0 10px rgba(0, 100, 170, 0.6); /* Darker glow */
-            animation: pulse 4s infinite;
-        }
-        
-        .circuit-dot:nth-child(9) {
-            top: 20%;
-            left: 30%;
-            animation-delay: 0s;
-        }
-        
-        .circuit-dot:nth-child(10) {
-            top: 70%;
-            left: 60%;
-            animation-delay: 1s;
-        }
-        
-        .circuit-dot:nth-child(11) {
-            top: 40%;
-            left: 80%;
-            animation-delay: 2s;
-        }
-        
-        .circuit-dot:nth-child(12) {
-            top: 60%;
-            left: 20%;
-            animation-delay: 3s;
-        }
-        
-        .circuit-dot:nth-child(13) {
-            top: 30%;
-            left: 50%;
-            animation-delay: 2.5s;
-        }
-        
-        .circuit-dot:nth-child(14) {
-            top: 80%;
-            left: 40%;
-            animation-delay: 3.5s;
-        }
-        
-        .circuit-branch {
-            position: absolute;
-            background: rgba(0, 100, 170, 0.35); /* Darker blue branch */
-            height: 1px;
-            animation: fadeInOut 5s infinite;
-            box-shadow: 0 0 5px rgba(0, 100, 170, 0.5); /* Darker glow */
-        }
-        
-        .circuit-branch:nth-child(15) {
-            top: 25%;
-            left: 40%;
-            width: 100px;
-            transform: rotate(45deg);
-            animation-delay: 0.5s;
-        }
-        
-        .circuit-branch:nth-child(16) {
-            top: 65%;
-            left: 60%;
-            width: 120px;
-            transform: rotate(-30deg);
-            animation-delay: 1.5s;
-        }
-        
-        .circuit-branch:nth-child(17) {
-            top: 45%;
-            left: 25%;
-            width: 80px;
-            transform: rotate(60deg);
-            animation-delay: 2.5s;
-        }
-        
-        /* Content Styles */
-        .cover-logo {
-            margin-bottom: 1.5rem;
-            font-size: 2.5rem;
-            font-weight: 700;
-            letter-spacing: -1px;
-            position: relative;
-            animation: fadeInDown 1s ease-out;
-        }
-
-        .cover-title {
-            font-size: 4rem;
-            font-weight: 800;
-            letter-spacing: -2px;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(90deg, #3B38B3, #7E42BC, #B93674); /* Darker gradient colors */
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: fadeInUp 1s ease-out 0.2s both;
-        }
-
-        .cover-subtitle {
-            font-size: 1.5rem;
-            font-weight: 400;
-            max-width: 650px;
-            margin-bottom: 2.5rem;
-            opacity: 0.9;
-            line-height: 1.5;
-            animation: fadeInUp 1s ease-out 0.4s both;
-        }
-
-        .scroll-hint {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1.2rem;
-            opacity: 0.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            animation: bounce 2s infinite;
-            cursor: pointer;
-            z-index: 10;
-        }
-
-        .scroll-hint i {
-            margin-top: 0.5rem;
-            font-size: 1.5rem;
-        }
-        
-        /* Index Page Container (iframe approach) */
-        .index-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 5; /* Between cover and transition circle */
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.7s ease; /* More balanced fade-in */
-        }
-        
-        .index-iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        
-        /* Circle Reveal Effect */
-        .reveal-circle {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0);
-            width: 10px;
-            height: 10px;
-            background-color: transparent;
-            border-radius: 50%;
-            z-index: 15; /* Above everything */
-            box-shadow: 0 0 30px rgba(0, 100, 170, 0.6);
-            transition: transform 1.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Water-like flow with slight bounce */
-            overflow: hidden;
-            pointer-events: none;
-        }
-        
-        .reveal-content {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            opacity: 0;
-            transition: opacity 0.7s ease; /* More balanced fade-out */
-        }
-        
-        /* Circuit animation on the circle edge */
-        .circle-border {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 2px solid rgba(0, 120, 200, 0.5);
-            border-radius: 50%;
-            box-shadow: 0 0 20px rgba(0, 120, 200, 0.6), 
-                        inset 0 0 20px rgba(0, 120, 200, 0.4);
-            z-index: 2;
-            opacity: 1;
-            transition: opacity 0.9s ease; /* More balanced fade-out */
-        }
-        
-        /* Active transition states */
-        body.transition-active .reveal-circle {
-            transform: translate(-50%, -50%) scale(50);
-        }
-        
-        body.transition-active .reveal-content {
-            opacity: 1;
-        }
-        
-        body.transition-active .circle-border {
-            opacity: 0;
-        }
-        
-        body.transition-active .cover-container {
-            opacity: 0;
-            pointer-events: none;
-        }
-        
-        body.transition-complete .reveal-circle {
-            transition: none;
-            transform: translate(-50%, -50%) scale(100);
-        }
-        
-        body.transition-complete .index-container {
-            opacity: 1;
-            visibility: visible;
-            z-index: 20; /* Move to top after complete */
-        }
-
-        /* Animations */
-        @keyframes circuitMove {
-            0% {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-        }
-        
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-            50% {
-                transform: scale(1.8);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-        }
-        
-        @keyframes fadeInOut {
-            0% {
-                opacity: 0.2;
-            }
-            50% {
-                opacity: 0.8;
-            }
-            100% {
-                opacity: 0.2;
-            }
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes fadeOutUp {
-            from {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            to {
-                opacity: 0;
-                transform: translateY(-40px);
-            }
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateY(0) translateX(-50%);
-            }
-            40% {
-                transform: translateY(-10px) translateX(-50%);
-            }
-            60% {
-                transform: translateY(-5px) translateX(-50%);
-            }
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .cover-title {
-                font-size: 2.5rem;
-            }
-            .cover-subtitle {
-                font-size: 1.2rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shakib Hasan, software developer</title>
+<meta name="description" content="Shakib Hasan is a software developer in St. John's, Newfoundland, working on web apps, machine learning and data visualization.">
+<meta name="theme-color" content="#050b1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300264a'/%3E%3Ccircle cx='10' cy='11' r='4' fill='%23ffbb18'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%2307c8e3'/%3E%3Ccircle cx='10' cy='22' r='4' fill='%2300da80'/%3E%3Ccircle cx='21' cy='22' r='4' fill='%23f60048'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Schibsted+Grotesk:wght@400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
-    <!-- Cover Page -->
-    <div class="cover-container">
-        <div class="background-animation">
-            <div class="tech-overlay"></div>
-            <div class="circuit-lines">
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-line"></div>
-                <div class="circuit-dot"></div>
-                <div class="circuit-dot"></div>
-                <div class="circuit-dot"></div>
-                <div class="circuit-dot"></div>
-                <div class="circuit-dot"></div>
-                <div class="circuit-dot"></div>
-                <div class="circuit-branch"></div>
-                <div class="circuit-branch"></div>
-                <div class="circuit-branch"></div>
-            </div>
-        </div>
-        
-        <div class="cover-logo">Shakib's Portfolio</div>
-        <h1 class="cover-title">Full Stack Software Developer</h1>
-        <p class="cover-subtitle">Welcome to my digital universe—where lines of code become stories, challenges transform into innovations, and every project is a journey of solving complex problems with creative solutions.</p>
+<a class="skip" href="#more">Skip to experience and contact</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="shade" aria-hidden="true"></div>
+<svg class="lead-line" aria-hidden="true"><path/><circle r="4"/></svg>
 
-        <div class="scroll-hint" id="scrollToContent">
-            Scroll Up
-            <i class="fas fa-arrow-down"></i>
-        </div>
-    </div>
-    
-    <!-- Circle reveal element -->
-    <div class="reveal-circle">
-        <div class="circle-border"></div>
-        <div class="reveal-content" id="revealContent">
-            <!-- This is where we'll load the index page content -->
-        </div>
-    </div>
-    
-    <!-- Index page container -->
-    <div class="index-container">
-        <iframe src="index-html.html" class="index-iframe" id="indexFrame"></iframe>
-    </div>
+<header class="top">
+  <a href="#home">Shakib Hasan</a>
+  <nav aria-label="Main"><a href="#northstar">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></nav>
+</header>
+<nav class="index" aria-label="Projects"></nav>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Variables
-            const body = document.body;
-            const scrollHint = document.getElementById('scrollToContent');
-            const revealCircle = document.querySelector('.reveal-circle');
-            const revealContent = document.getElementById('revealContent');
-            const indexFrame = document.getElementById('indexFrame');
-            const indexContainer = document.querySelector('.index-container');
-            let scrollDetected = false;
-            
-            // Preload the index page content
-            indexFrame.onload = function() {
-                // Create a clone of the index page content for the reveal effect
-                try {
-                    // Wait for iframe to load
-                    setTimeout(() => {
-                        // Create screenshot/copy of iframe content for the reveal
-                        const frameContent = indexFrame.contentDocument || indexFrame.contentWindow.document;
-                        if (frameContent) {
-                            // Using simplified approach - just copying background color
-                            revealContent.style.backgroundColor = '#0a0a0a'; // Same as your index.html background
-                        }
-                    }, 500);
-                } catch (e) {
-                    console.error('Could not access iframe content. This is likely due to cross-origin restrictions.');
-                    // Fallback - just use a dark background
-                    revealContent.style.backgroundColor = '#0a0a0a';
-                }
-            };
-            
-            // Function for smooth circle reveal transition
-            function circleRevealTransition() {
-                if (!scrollDetected) {
-                    scrollDetected = true;
-                    
-                    // Prepare the reveal content
-                    revealContent.style.opacity = '1';
-                    
-                    // Start the circle reveal animation
-                    body.classList.add('transition-active');
-                    
-                    // After the main animation completes, finalize the transition
-                    setTimeout(() => {
-                        body.classList.add('transition-complete');
-                        
-                        // Actually navigate to the index page after transition completes
-                        setTimeout(() => {
-                            window.location.href = 'index-html.html';
-                        }, 600); // More balanced delay before actual navigation
-                    }, 1800); // Adjusted to match the circle expansion time
-                }
-            }
-            
-            // Event Listeners
-            scrollHint.addEventListener('click', circleRevealTransition);
-            
-            // Mouse wheel scroll down
-            window.addEventListener('wheel', function(event) {
-                if (event.deltaY > 0) { // Scrolling down
-                    circleRevealTransition();
-                }
-            });
-            
-            // Touch events for mobile
-            let touchStartY = 0;
-            let touchEndY = 0;
-            
-            window.addEventListener('touchstart', function(event) {
-                touchStartY = event.touches[0].clientY;
-            });
-            
-            window.addEventListener('touchend', function(event) {
-                touchEndY = event.changedTouches[0].clientY;
-                
-                // If swiped down
-                if (touchStartY > touchEndY + 50) {
-                    circleRevealTransition();
-                }
-            });
-            
-            // Keyboard down arrow
-            window.addEventListener('keydown', function(event) {
-                if (event.key === 'ArrowDown' || event.key === 'PageDown') {
-                    circleRevealTransition();
-                }
-            });
-        });
-    </script>
+<main>
+<section class="stop hero" id="home" data-shape="face" data-glow="#9fd4ff">
+  <div class="pin"><div class="copy">
+    <h1 aria-label="Shakib Hasan"><span aria-hidden="true">Shakib</span><span aria-hidden="true">Hasan</span></h1>
+    <p>I’m a software developer in St. John’s, Newfoundland. I build web apps, machine learning models and data visualizations.</p>
+    <p class="links"><a class="button" href="#northstar">See the work</a><a href="https://github.com/Shasan634" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/shakib-hasan-2250981b6/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div></div>
+</section>
+
+<section class="stop" id="northstar" data-name="Northstar" data-short="Northstar" data-shape="ship" data-glow="#6aa8ff" style="--glow:#6aa8ff">
+  <div class="pin"><div class="copy">
+    <h2>Northstar</h2>
+    <p>Finds ships in satellite radar that nobody can account for.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="northstar.jpg" data-cap="The Northstar map, with unidentified vessels in magenta. Simulated scenes.">
+      <p class="long">Radar shows ships but not which ones they are, and not every ship broadcasts its position. Northstar detects ships in radar images, matches them to AIS and radio signals, and flags the unidentified ones with its reasons. Radar draws moving ships in the wrong place, so it predicts that shift before matching.</p><p class="long">The detector scores 0.918 mAP50 on 232 real radar images, and is weaker close to shore. The demo scenes are simulated.</p>
+      <dl><div><dt>Built with</dt><dd>Python, PyTorch, ONNX, MLflow, React, TypeScript</dd></div><div><dt>Date</dt><dd>December 2026</dd></div></dl>
+      <p class="links"><a href="northstar.html" target="_blank" rel="noopener">Open the demo</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="weather-prediction" data-name="Weather prediction" data-short="Weather" data-shape="weather" data-glow="#5fd0ff" style="--glow:#5fd0ff">
+  <div class="pin"><div class="copy">
+    <h2>Weather prediction</h2>
+    <p>Tomorrow’s high in St. John’s, predicted from 4,905 days of weather.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="prediction.png" data-cap="Actual and predicted temperature, March and April 2023">
+      <p class="long">A ridge regression model trained on daily station records from 2010 to 2024. Adding rolling and seasonal averages cut its typical miss from 5.5 to 5.1&nbsp;°F. Over the wharf, white is the actual high and amber is the prediction, for March and April 2023.</p>
+      <dl><div><dt>Built with</dt><dd>Python, Pandas, scikit-learn, Matplotlib</dd></div><div><dt>Date</dt><dd>December 2024</dd></div></dl>
+      <p class="links"><a href="https://github.com/Shasan634/portfolio/blob/main/weather_prediction_model.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="space-debris" data-name="Space debris" data-short="Space debris" data-shape="space" data-glow="#ff5c86" style="--glow:#ff5c86">
+  <div class="pin"><div class="copy">
+    <h2>Space debris</h2>
+    <p>Who left what in orbit, and which regions are now mostly junk.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="space.png" data-cap="The Growing Crisis of Space Debris">
+      <p class="long">A website on the growing crisis of orbital debris, built from satellite catalogue data. It covers the big break-ups, the most crowded regions and the largest contributors. Over the wharf, pink is debris, amber is rocket bodies and white is satellites, in illustrative orbits.</p>
+      <dl><div><dt>Built with</dt><dd>Data visualization, for COMP 4304</dd></div><div><dt>Date</dt><dd>February 2025</dd></div></dl>
+      <p class="links"><a href="https://spacejunk.fun/" target="_blank" rel="noopener">Visit spacejunk.fun</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="avalon-cart" data-name="Avalon Cart" data-short="Avalon Cart" data-shape="cart" data-glow="#ffbe4d" style="--glow:#ffbe4d">
+  <div class="pin"><div class="copy">
+    <h2>Avalon Cart</h2>
+    <p>An online store with accounts, a basket and card checkout.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="" data-cap="">
+      <p class="long">Modelled on Amazon, with product listings, secure sign-in through Firebase, a basket that keeps its state across pages, and payments through Stripe.</p>
+      <dl><div><dt>Built with</dt><dd>React, JavaScript, Node.js, Firebase, Stripe, AWS</dd></div><div><dt>Date</dt><dd>January 2025</dd></div></dl>
+      <p class="links"><a href="https://github.com/Shasan634/Amazon-clone-app" target="_blank" rel="noopener">View the code</a><a href="http://13.217.241.142/" target="_blank" rel="noopener">Open the live demo</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="baby-spike" data-name="The Baby Spike" data-short="The Baby Spike" data-shape="spike" data-glow="#ff9a4a" style="--glow:#ff9a4a">
+  <div class="pin"><div class="copy">
+    <h2>The Baby Spike</h2>
+    <p>Births per minute around a 24-hour clock.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="radial_design.png" data-cap="Babies born by minute, USA, 2014">
+      <p class="long">In the USA in 2014, about seven babies were born each minute on average. Just after 8 in the morning, that jumps past nine. Recreated from the original by Nadieh Bremer and Zan Armstrong.</p>
+      <dl><div><dt>Built with</dt><dd>Python, Matplotlib, Pandas, for COMP 4304</dd></div><div><dt>Date</dt><dd>February 2025</dd></div></dl>
+      <p class="links"><a href="https://github.com/Shasan634/portfolio/blob/main/Assignment5.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="migration" data-name="Migration flows" data-short="Migration" data-shape="flows" data-glow="#ff4d78" style="--glow:#ff4d78">
+  <div class="pin"><div class="copy">
+    <h2>Migration flows</h2>
+    <p>41 million people moving between continents.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="alluvial.png" data-cap="Migration between continents">
+      <p class="long">An alluvial diagram where each band’s width is the number of people. The widest never leaves home: 13 million moved from one part of Asia to another. Colours show where people left: Asia red, Africa blue, the Americas amber and cyan, Europe green, Oceania violet.</p>
+      <dl><div><dt>Built with</dt><dd>Python, Matplotlib, NumPy, for COMP 4304</dd></div><div><dt>Date</dt><dd>February 2025</dd></div></dl>
+      <p class="links"><a href="https://github.com/Shasan634/portfolio/blob/main/alluv.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="waffle-chart" data-name="Who AI pictures at work" data-short="AI at work" data-shape="waffle" data-glow="#3df0b0" style="--glow:#3df0b0">
+  <div class="pin"><div class="copy">
+    <h2>Who AI pictures at work</h2>
+    <p>Ask AI for an engineer, and all but two are men.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="grid.png" data-cap="Perceived gender in AI-generated images, by occupation">
+      <p class="long">Fourteen waffle charts, one per job, showing the perceived gender of AI-generated images. High-paying jobs sit on top and low-paying jobs below. Over the wharf, green is men, white is women and dark blue is ambiguous.</p>
+      <dl><div><dt>Built with</dt><dd>Python, PyWaffle, Pandas, for COMP 4304</dd></div><div><dt>Date</dt><dd>February 2025</dd></div></dl>
+      <p class="links"><a href="https://github.com/Shasan634/portfolio/blob/main/Assignment3.ipynb" target="_blank" rel="noopener">Read the notebook</a></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="four" data-name="Four" data-short="Four" data-shape="four" data-glow="#ffd05a" style="--glow:#ffd05a">
+  <div class="pin"><div class="copy">
+    <h2>Four</h2>
+    <p>A two-player board game, built with a team.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="four.mp4" data-cap="Gameplay">
+      <p class="long">Players take turns fitting pieces onto a shared grid. It has game history, saved games and colours you can choose, including for colour blindness.</p>
+      <dl><div><dt>Built with</dt><dd>Java, Swing, JUnit, for COMP 2005</dd></div><div><dt>Date</dt><dd>September 2024</dd></div></dl>
+      <p class="links"></p>
+    </div>
+  </div></div>
+</section>
+<section class="stop" id="task-manager" data-name="Task manager" data-short="Task manager" data-shape="tasks" data-glow="#58e0c8" style="--glow:#58e0c8">
+  <div class="pin"><div class="copy">
+    <h2>Task manager</h2>
+    <p>A full-stack app for adding, editing and deleting tasks.</p>
+    <p class="links"><button class="button" type="button" data-view>View project</button></p>
+    <div class="more" data-media="pern.mov" data-cap="Demo">
+      <p class="long">A React front end talks to a REST API I wrote in Express, backed by a PostgreSQL database.</p>
+      <dl><div><dt>Built with</dt><dd>PostgreSQL, Express.js, React, Node.js</dd></div><div><dt>Date</dt><dd>May 2024</dd></div></dl>
+      <p class="links"><a href="https://github.com/Shasan634/taskmanager" target="_blank" rel="noopener">View the code</a></p>
+    </div>
+  </div></div>
+</section>
+
+<div class="solid" id="more">
+  <section class="wrap small" aria-labelledby="small-h">
+    <h2 id="small-h">Two smaller tools</h2>
+    <div class="pair">
+      <article>
+        <h3>Weather App</h3>
+        <p>Current conditions and a five-day forecast for any city in the world, from a live weather API.</p>
+        <p class="tools">HTML, CSS, JavaScript. January 2024</p>
+        <p class="links"><a href="https://shasan634.github.io/Weather-App/" target="_blank" rel="noopener">Open the app</a><a href="https://github.com/Shasan634/Weather-App" target="_blank" rel="noopener">View the code</a></p>
+      </article>
+      <article>
+        <h3>Desired Grade Calculator</h3>
+        <p>Tells students what they need on their remaining assignments and exams to finish with the grade they want.</p>
+        <p class="tools">Python. October 2023</p>
+        <p class="links"><a href="https://github.com/Shasan634/averaege-grade-calculator" target="_blank" rel="noopener">View the code</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="skills" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <h2 id="skills-h">Pick a skill, see where I used it</h2>
+      <div class="words" role="group" aria-label="Skills"></div>
+      <p class="used" aria-live="polite"></p>
+      <p class="tools">I also work with C, Git, Visual Studio, PyCharm, Eclipse and Jupyter Notebook.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Working while studying</h2>
+    <p class="intro">I held a job through most of my computer science degree. Open a row for details.</p>
+    <div class="gantt">
+      <div class="years" aria-hidden="true"></div>
+      <details class="edu" data-from="2021.33" data-to="2026.33" open>
+        <summary><b>BSc in Computer Science</b><span>Memorial University of Newfoundland, 2021 to 2026</span><i></i></summary>
+        <p>Grade point average 3.77. Computer science average 84%.</p>
+      </details>
+      <details data-from="2022.17" data-to="2022.66">
+        <summary><b>Cashier</b><span>Walmart, March to August 2022</span><i></i></summary>
+        <p>Handled a high volume of transactions, helped customers find products, and supported inventory and loss prevention.</p>
+      </details>
+      <details data-from="2022.33" data-to="2022.75">
+        <summary><b>Cashier</b><span>McDonald’s, May to September 2022</span><i></i></summary>
+        <p>Took and processed orders during rush periods, kept to food safety standards, and worked with the kitchen to get orders out on time.</p>
+      </details>
+      <details data-from="2022.58" data-to="2023.5">
+        <summary><b>Cashier</b><span>Circle K, August 2022 to June 2023</span><i></i></summary>
+        <p>Handled cash with 100% accuracy, stocked inventory and maintained the store. Recognized for perfect attendance and for covering shifts.</p>
+      </details>
+      <details data-from="2023.67" data-to="now" open>
+        <summary><b>Assistant manager</b><span>Esso, September 2023 to present</span><i></i></summary>
+        <p>I lead a team of more than eight, and run inventory, cash handling and scheduling. New training protocols improved store efficiency, and monthly sales rose 12%.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="hack" id="hackathons" aria-labelledby="hack-h">
+    <div class="wrap">
+      <h2 id="hack-h">Two hackathons on Newfoundland’s energy</h2>
+      <div class="pair">
+        <article>
+          <h3>Trash to treasure</h3>
+          <p>A microturbine system that turns landfill methane into electricity. Robin Hood Bay already captures the gas, then burns it off. Our team, Recycling Rangers, proposed generating power with it.</p>
+          <p class="tools">Econext Hackathon 2024</p>
+          <p class="links"><a href="eco1.pdf" target="_blank" rel="noopener">View the slides</a></p>
+        </article>
+        <article>
+          <h3>Smart meter</h3>
+          <p>A meter that trims a home’s electricity use at peak hours by itself, to ease demand on the grid and lower the bill.</p>
+          <p class="tools">Econext Hackathon 2023</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="also-h">
+    <h2 id="also-h">Training and volunteering</h2>
+    <dl>
+      <div><dt>AWS Certified Cloud Practitioner course (CLF-C02)</dt><dd>Amazon Web Services, 2025</dd></div>
+      <div><dt>Professional Skills Development Program</dt><dd>Memorial University of Newfoundland, 2024</dd></div>
+      <div><dt>Exhibition booth assistant, Digital Offshore ’25</dt><dd>Technical and logistical support for exhibitors including Energy NL and Tech NL, March 2025</dd></div>
+    </dl>
+  </section>
+</div>
+
+
+<section class="stop contact" id="contact" data-shape="scatter" data-glow="#ffcf8a">
+  <div class="pin"><div class="copy">
+    <h2>Say hello</h2>
+    <p>I’m in St. John’s, on the real version of this harbour. Email is the best way to reach me about a job or a project.</p>
+    <p class="links"><a class="button" href="mailto:shasan20@mun.ca">shasan20@mun.ca</a></p>
+    <p class="links"><a href="https://www.linkedin.com/in/shakib-hasan-2250981b6/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Shasan634" target="_blank" rel="noopener">GitHub</a><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></p>
+  </div></div>
+</section>
+</main>
+
+<dialog id="viewer" aria-labelledby="viewer-t">
+  <div class="sheet"><div class="text"><button class="back" type="button">Back to the harbour</button><h2 id="viewer-t"></h2><div class="slot"></div><button class="next" type="button"></button></div><figure><div class="media"></div><figcaption></figcaption></figure></div>
+</dialog>
+
+<script src="data.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
