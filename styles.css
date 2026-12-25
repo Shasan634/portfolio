@@ -89,3 +89,9 @@ figure{margin:0}.media>*{display:block;width:100%;max-height:78vh;object-fit:con
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 html:has(dialog[open]){overflow:hidden}
 .long+.long{margin-top:14px}
+
+.dev i{background:#3df0b0}
+summary i{min-width:12px}
+details ul{margin:0 0 6px min(36%,430px);padding-left:1.1em;max-width:38em}details li{margin-bottom:8px}
+details p.links{margin-top:0;padding-bottom:18px}
+@media(max-width:820px){details ul{margin-left:0}}
